@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Un regalo de tu novio para ti</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -14,7 +14,7 @@
 
     <div class="card">
       <h1>un regalo de tu novio para ti</h1>
-      <button id="reveal-btn" type="button">
+      <button id="reveal-btn" type="button" onclick="window.revelarSorpresa()">
         <span class="btn-dot"></span>
         Revelar sorpresa
       </button>
@@ -33,6 +33,30 @@
     <div id="canvas-wrap"></div>
     <section id="code-panel" aria-label="Código del ramo"></section>
   </main>
+
+  <script>
+    window.revelarSorpresa = function () {
+      const screen = document.getElementById("reveal-screen");
+      const hud = document.getElementById("hud");
+      const audio = document.getElementById("bg-music");
+      const toggle = document.getElementById("audio-toggle");
+
+      if (screen) screen.classList.add("hidden");
+      if (hud) hud.classList.remove("hidden");
+
+      if (audio) {
+        audio.play().then(() => {
+          if (toggle) toggle.textContent = "♪ Pausar";
+        }).catch(() => {
+          if (toggle) toggle.textContent = "♪ Reproducir";
+        });
+      }
+
+      if (typeof window.iniciarRamo === "function") {
+        window.iniciarRamo();
+      }
+    };
+  </script>
 
   <script type="importmap">
     {

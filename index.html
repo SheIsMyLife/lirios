@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flores que nunca se marchitan</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pantalla de revelación -->
+  <div id="reveal-screen">
+    <div class="ambient ambient-pink"></div>
+    <div class="ambient ambient-purple"></div>
+    <div class="stars" id="stars"></div>
+
+    <div class="card">
+      <div class="badge">✨ Para ti</div>
+      <h1>Flores que nunca se marchitan</h1>
+      <p>Hechas puramente con código. Sube el volumen, toca el botón y deja que se revele el ramo con sus mariposas.</p>
+      <button id="reveal-btn">
+        <span class="btn-dot"></span>
+        Revelar sorpresa
+      </button>
+      <div class="hint">Coloca tu canción como <code>cancion.mp3</code> en esta misma carpeta</div>
+    </div>
+  </div>
+
+  <!-- Controles discretos -->
+  <div id="hud" class="hidden">
+    <button id="audio-toggle" type="button">♪ Pausar</button>
+    <button id="replay-btn" type="button">↻ Repetir</button>
+  </div>
+
+  <audio id="bg-music" src="cancion.mp3" loop preload="auto"></audio>
+
+  <!-- Escena principal -->
+  <main id="stage">
+    <canvas id="scene"></canvas>
+    <section id="code-panel" aria-label="Código del ramo"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -13,13 +13,17 @@
 
 html, body {
   width: 100%;
-  height: 100%;
+  height: 100dvh;
   background: var(--bg);
   color: var(--text);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   overflow: hidden;
+  overscroll-behavior: none;
+  position: fixed;
+  inset: 0;
 }
 
+/* Pantalla de revelación */
 #reveal-screen {
   position: fixed;
   inset: 0;
@@ -31,6 +35,7 @@ html, body {
     radial-gradient(circle at 80% 78%, rgba(168, 85, 247, 0.22), transparent 48%),
     #050508;
   transition: opacity 0.85s ease, visibility 0.85s ease;
+  overflow: hidden;
 }
 
 #reveal-screen.hidden {
@@ -45,6 +50,7 @@ html, body {
   filter: blur(78px);
   opacity: 0.42;
   pointer-events: none;
+  animation: floatAmbient 9s ease-in-out infinite alternate;
 }
 
 .ambient-pink {
@@ -61,53 +67,64 @@ html, body {
   background: var(--purple);
   bottom: -110px;
   right: -80px;
+  animation-delay: -4s;
+}
+
+@keyframes floatAmbient {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(28px, -22px) scale(1.1); }
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.25;
+  animation: twinkle var(--dur, 3.5s) ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.15; transform: scale(0.8); }
+  to { opacity: 0.85; transform: scale(1.4); }
 }
 
 .card {
   position: relative;
   z-index: 2;
   width: min(92vw, 430px);
-  padding: 2.5rem 2rem 2.1rem;
+  padding: 2.5rem 2rem 2.2rem;
   border-radius: 26px;
   text-align: center;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
-}
-
-.badge {
-  display: inline-block;
-  margin-bottom: 0.9rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  color: #fbcfe8;
-  border: 1px solid rgba(255, 110, 199, 0.38);
-  background: rgba(255, 110, 199, 0.12);
 }
 
 .card h1 {
   font-size: clamp(1.35rem, 4.5vw, 1.7rem);
   font-weight: 700;
-  margin-bottom: 0.75rem;
+  line-height: 1.3;
+  margin-bottom: 1.8rem;
   background: linear-gradient(120deg, #fff 0%, #fbcfe8 55%, #d8b4fe 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.card p {
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: rgba(245, 243, 255, 0.74);
-  margin-bottom: 1.7rem;
-}
-
 #reveal-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
   appearance: none;
   border: 0;
@@ -136,24 +153,17 @@ html, body {
   box-shadow: 0 0 10px #fff;
 }
 
-.hint {
-  margin-top: 1.25rem;
-  font-size: 0.72rem;
-  color: rgba(245, 243, 255, 0.48);
-}
-
-.hint code {
-  color: #fbcfe8;
-}
-
+/* HUD */
 #hud {
   position: fixed;
-  top: 14px;
-  right: 14px;
+  top: calc(14px + env(safe-area-inset-top));
+  right: calc(14px + env(safe-area-inset-right));
   z-index: 20;
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
+  transition: opacity 0.4s ease;
 }
 
 #hud.hidden {
@@ -172,11 +182,17 @@ html, body {
   font-family: inherit;
   font-size: 12px;
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
+#hud button:hover {
+  border-color: rgba(255, 110, 199, 0.55);
+}
+
+/* Escena principal */
 #stage {
   width: 100%;
-  height: 100%;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -184,11 +200,12 @@ html, body {
 #canvas-wrap {
   width: 100%;
   height: 76%;
+  touch-action: none;
 }
 
 #code-panel {
   height: 24%;
-  padding: 12px 18px;
+  padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
   border-top: 1px solid rgba(255, 255, 255, 0.09);
   background: rgba(4, 4, 7, 0.96);
   font-size: clamp(9.5px, 1.3vw, 11.8px);
